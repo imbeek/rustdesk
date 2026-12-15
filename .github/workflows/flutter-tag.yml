@@ -6,14 +6,14 @@ on:
       tag:
         description: 'Version tag for build'
         required: false
-        default: 'v1.5.5-custom'
+        default: 'v1.5.5'
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
       - '[0-9]+.[0-9]+.[0-9]+'
       - 'v[0-9]+.[0-9]+.[0-9]+-[0-9]+'
       - '[0-9]+.[0-9]+.[0-9]+-[0-9]+'
-      - 'v[0-9]+.[0-9]+.[0-9]+-custom'   # ← 加这行，让 v1.5.5-custom 也能触发
+      - 'v[0-9]+.[0-9]+.[0-9]+-custom'
 
 jobs:
   run-flutter-tag-build:
@@ -21,5 +21,5 @@ jobs:
     secrets: inherit
     with:
       upload-artifact: true
-      upload-tag: ${{ github.event.inputs.tag || github.ref_name }}
+      upload-tag: v1.5.5
       publish-update-metadata: ${{ github.repository == 'rustdesk/rustdesk' }}
